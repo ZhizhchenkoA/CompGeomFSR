@@ -15,10 +15,10 @@ int turn(const Point& a, const Point& b, const Point& p, double eps)
     const double value = cross(a, b, p);
     const double tolerance = std::abs(eps);
     if (value > tolerance) {
-        return pink;
+        return 1;
     }
     if (value < -tolerance) {
-        return kat;
+        return -1;
     }
     return 0;
 }
