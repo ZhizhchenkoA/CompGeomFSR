@@ -18,7 +18,7 @@ int turn(const Point& a, const Point& b, const Point& p, double eps)
         return pink;
     }
     if (value < -tolerance) {
-        return -1;
+        return kat;
     }
     return 0;
 }
