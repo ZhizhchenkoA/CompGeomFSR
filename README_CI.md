@@ -130,6 +130,12 @@ ctest --test-dir build/ci-local --parallel 2 --output-on-failure \
 3. Зафиксировать только эту учебную ошибку и отправить ветку. В Actions этап **Configure** должен пройти, **Build** — упасть с сообщением о неизвестном имени `missing_symbol`; **Test** не запустится. `build.log` останется в диагностическом артефакте.
 4. Вернуть исходную строку в редакторе, создать исправляющий коммит и отправить его. Новый запуск должен снова пройти все этапы.
 
+```
+git add .
+git commit -m "commit text"
+git push -u origin test_2
+```
+
 ### Вариант B: ошибка теста
 
 1. В [`tests/test_predicates.cpp`](tests/test_predicates.cpp) временно изменить ожидаемый результат строки `QTest::newRow("left")`: вместо `1` указать `-1`.
