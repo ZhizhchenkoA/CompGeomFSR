@@ -5,6 +5,7 @@
 #include <QColor>
 #include <QComboBox>
 #include <QLabel>
+#include <QPushButton>
 #include <QSizePolicy>
 #include <QStackedWidget>
 #include <QString>
@@ -44,6 +45,12 @@ GeometryPage::GeometryPage(QWidget *parent)
     // поэтому подключаем вручную, чтобы не было двойного срабатывания.
     connect(ui->taskComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &GeometryPage::onTaskChanged);
+
+    for (QPushButton *button : {ui->expelButton, ui->chillButton, ui->flushButton,
+                                ui->cleanButton, ui->sweepButton})
+    {
+        connect(button, &QPushButton::clicked, this, &GeometryPage::on_clearButton_clicked);
+    }
 
     selectTask(1);
 }
@@ -190,7 +197,14 @@ void GeometryPage::showLongArithmeticPage(bool visible)
 
 void GeometryPage::onTaskChanged(int index)
 {
-    selectTask(index + 1);
+    if (index < 0)
+        return;
+
+    // Номер задачи берём из подписи: в списке могут отсутствовать номера.
+    bool valid = false;
+    const int task = ui->taskComboBox->itemText(index).section('.', 0, 0).toInt(&valid);
+    if (valid)
+        selectTask(task);
 }
 
 void GeometryPage::on_onlineCheckBox_toggled(bool checked)

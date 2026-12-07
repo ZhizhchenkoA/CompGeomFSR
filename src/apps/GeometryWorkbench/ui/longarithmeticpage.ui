@@ -3,62 +3,88 @@
  <class>LongArithmeticPage</class>
  <widget class="QWidget" name="LongArithmeticPage">
   <property name="windowTitle"><string>Предикат с длинной арифметикой</string></property>
+  <property name="styleSheet"><string notr="true">
+QWidget#LongArithmeticPage { background: #fffdfd; color: #3c3254; }
+QFrame#titleFrame { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ffd7dd, stop:0.25 #ffe3b4, stop:0.5 #d7f6ce, stop:0.75 #cceeff, stop:1 #e6d3ff); border-radius: 12px; }
+QLabel#titleLabel { color: #61318d; font-size: 22px; font-weight: 800; }
+QLabel#subtitleLabel { color: #66577b; font-size: 12px; }
+QGroupBox { background: #fffaff; border: 1px solid #e3c9ea; border-radius: 10px; margin-top: 13px; padding: 14px 9px 10px 9px; color: #693e83; font-weight: 700; }
+QGroupBox#coordinatesGroupBox { background: #f8fcff; border-color: #b7d8f1; }
+QGroupBox#examplesGroupBox { background: #fffaf0; border-color: #f4d18e; }
+QGroupBox::title { subcontrol-origin: margin; left: 13px; padding: 0 5px; }
+QLabel#xHeaderLabel, QLabel#yHeaderLabel { color: #6b6193; font-size: 12px; font-weight: 700; }
+QLabel#aLabel { color: #e05881; font-size: 15px; font-weight: 800; }
+QLabel#bLabel { color: #1eaa8f; font-size: 15px; font-weight: 800; }
+QLabel#pLabel { color: #7855c6; font-size: 15px; font-weight: 800; }
+QLineEdit { background: white; border: 1px solid #b9cee8; border-radius: 7px; color: #3b3155; min-height: 23px; padding: 6px 9px; selection-background-color: #e4c7fc; font-family: "DejaVu Sans Mono", monospace; }
+QLineEdit:focus { border: 2px solid #9c58d7; }
+QPushButton { min-height: 24px; padding: 7px 10px; border: 1px solid #dbc3e9; border-radius: 8px; background: #f6eafa; color: #633d8f; font-weight: 700; }
+QPushButton:hover { background: #eddbf8; border-color: #ba8dd8; }
+QPushButton#nearLineButton { background: #f3eaff; border-color: #d6b8f5; color: #6d3fac; }
+QPushButton#largeNumbersButton { background: #e5f9ec; border-color: #a9dec0; color: #237b57; }
+QPushButton#invalidInputButton { background: #ffede2; border-color: #f6c6a5; color: #a45229; }
+QPushButton#calculateButton { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #e24b94, stop:1 #8050c5); border-color: #a347b5; color: white; }
+QPushButton#calculateButton:hover { background: #a240a8; }
+QCheckBox { color: #4b5a68; spacing: 7px; }
+QLabel#resultHeading { color: #2a9b79; font-size: 11px; font-weight: 800; }
+QLabel#resultLabel { background: #f5fbff; color: #47336a; border: 1px solid #cab9e7; border-left: 4px solid #ac63d4; border-radius: 8px; padding: 12px; font-size: 14px; }
+  </string></property>
   <layout class="QVBoxLayout" name="pageLayout">
-   <property name="leftMargin"><number>28</number></property>
-   <property name="topMargin"><number>24</number></property>
-   <property name="rightMargin"><number>28</number></property>
-   <property name="bottomMargin"><number>24</number></property>
-   <property name="spacing"><number>14</number></property>
+   <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>18</number></property>
+   <property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>18</number></property>
+   <property name="spacing"><number>12</number></property>
    <item>
-    <widget class="QLabel" name="titleLabel">
-     <property name="styleSheet"><string notr="true">font-size: 25px; font-weight: 700; color: #0f172a;</string></property>
-     <property name="text"><string>Задача 3. Предикат поворота с длинной арифметикой</string></property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QLabel" name="descriptionLabel">
-     <property name="styleSheet"><string notr="true">font-size: 15px; color: #334155;</string></property>
-     <property name="text"><string>Координаты вводятся как числа любой длины. Точный знак (B − A) × (P − A) вычисляется без потери точности.</string></property>
-     <property name="wordWrap"><bool>true</bool></property>
+    <widget class="QFrame" name="titleFrame">
+     <layout class="QVBoxLayout" name="titleLayout">
+      <property name="leftMargin"><number>17</number></property><property name="topMargin"><number>12</number></property>
+      <property name="rightMargin"><number>17</number></property><property name="bottomMargin"><number>12</number></property>
+      <property name="spacing"><number>2</number></property>
+      <item><widget class="QLabel" name="titleLabel"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Точный предикат поворота</string></property></widget></item>
+      <item><widget class="QLabel" name="subtitleLabel"><property name="text"><string>Числа произвольной длины · сравнение с double</string></property></widget></item>
+     </layout>
     </widget>
    </item>
    <item>
     <widget class="QGroupBox" name="coordinatesGroupBox">
-     <property name="title"><string>Отрезок AB и точка P</string></property>
+     <property name="title"><string>Координаты A, B и P</string></property>
      <layout class="QGridLayout" name="coordinatesLayout">
-      <item row="0" column="1"><widget class="QLabel" name="xHeaderLabel"><property name="text"><string>x</string></property></widget></item>
-      <item row="0" column="2"><widget class="QLabel" name="yHeaderLabel"><property name="text"><string>y</string></property></widget></item>
-      <item row="1" column="0"><widget class="QLabel" name="aLabel"><property name="styleSheet"><string notr="true">font-weight: 700;</string></property><property name="text"><string>A</string></property></widget></item>
-      <item row="2" column="0"><widget class="QLabel" name="bLabel"><property name="styleSheet"><string notr="true">font-weight: 700;</string></property><property name="text"><string>B</string></property></widget></item>
-      <item row="3" column="0"><widget class="QLabel" name="pLabel"><property name="styleSheet"><string notr="true">font-weight: 700;</string></property><property name="text"><string>P</string></property></widget></item>
-      <item row="1" column="1"><widget class="QLineEdit" name="axLineEdit"><property name="minimumSize"><size><width>280</width><height>0</height></size></property><property name="placeholderText"><string>целое, десятичное или 1e-30</string></property></widget></item>
-      <item row="1" column="2"><widget class="QLineEdit" name="ayLineEdit"><property name="minimumSize"><size><width>280</width><height>0</height></size></property><property name="placeholderText"><string>целое, десятичное или 1e-30</string></property></widget></item>
-      <item row="2" column="1"><widget class="QLineEdit" name="bxLineEdit"><property name="minimumSize"><size><width>280</width><height>0</height></size></property><property name="placeholderText"><string>целое, десятичное или 1e-30</string></property></widget></item>
-      <item row="2" column="2"><widget class="QLineEdit" name="byLineEdit"><property name="minimumSize"><size><width>280</width><height>0</height></size></property><property name="placeholderText"><string>целое, десятичное или 1e-30</string></property></widget></item>
-      <item row="3" column="1"><widget class="QLineEdit" name="pxLineEdit"><property name="minimumSize"><size><width>280</width><height>0</height></size></property><property name="placeholderText"><string>целое, десятичное или 1e-30</string></property></widget></item>
-      <item row="3" column="2"><widget class="QLineEdit" name="pyLineEdit"><property name="minimumSize"><size><width>280</width><height>0</height></size></property><property name="placeholderText"><string>целое, десятичное или 1e-30</string></property></widget></item>
+      <property name="horizontalSpacing"><number>8</number></property><property name="verticalSpacing"><number>8</number></property>
+      <item row="0" column="1"><widget class="QLabel" name="xHeaderLabel"><property name="text"><string>X</string></property></widget></item>
+      <item row="0" column="2"><widget class="QLabel" name="yHeaderLabel"><property name="text"><string>Y</string></property></widget></item>
+      <item row="1" column="0"><widget class="QLabel" name="aLabel"><property name="text"><string>A</string></property></widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="bLabel"><property name="text"><string>B</string></property></widget></item>
+      <item row="3" column="0"><widget class="QLabel" name="pLabel"><property name="text"><string>P</string></property></widget></item>
+      <item row="1" column="1"><widget class="QLineEdit" name="axLineEdit"><property name="placeholderText"><string>Например, 1 или 1e-30</string></property><property name="toolTip"><string>Координата X точки A</string></property></widget></item>
+      <item row="1" column="2"><widget class="QLineEdit" name="ayLineEdit"><property name="placeholderText"><string>Например, 1 или 1e-30</string></property><property name="toolTip"><string>Координата Y точки A</string></property></widget></item>
+      <item row="2" column="1"><widget class="QLineEdit" name="bxLineEdit"><property name="placeholderText"><string>Например, 2 или 2e+30</string></property><property name="toolTip"><string>Координата X точки B</string></property></widget></item>
+      <item row="2" column="2"><widget class="QLineEdit" name="byLineEdit"><property name="placeholderText"><string>Например, 2 или 2e+30</string></property><property name="toolTip"><string>Координата Y точки B</string></property></widget></item>
+      <item row="3" column="1"><widget class="QLineEdit" name="pxLineEdit"><property name="placeholderText"><string>Например, 1.5</string></property><property name="toolTip"><string>Координата X точки P</string></property></widget></item>
+      <item row="3" column="2"><widget class="QLineEdit" name="pyLineEdit"><property name="placeholderText"><string>Например, 1.5</string></property><property name="toolTip"><string>Координата Y точки P</string></property></widget></item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="examplesGroupBox">
+     <property name="title"><string>Готовые примеры</string></property>
+     <layout class="QHBoxLayout" name="examplesLayout">
+      <property name="spacing"><number>7</number></property>
+      <item><widget class="QPushButton" name="nearLineButton"><property name="toolTip"><string>Пример, в котором double теряет точность</string></property><property name="text"><string>Почти на прямой</string></property></widget></item>
+      <item><widget class="QPushButton" name="largeNumbersButton"><property name="toolTip"><string>Пример с очень большими координатами</string></property><property name="text"><string>Большие числа</string></property></widget></item>
+      <item><widget class="QPushButton" name="invalidInputButton"><property name="toolTip"><string>Показать обработку ошибки ввода</string></property><property name="text"><string>Ошибка ввода</string></property></widget></item>
      </layout>
     </widget>
    </item>
    <item>
     <layout class="QHBoxLayout" name="controlsLayout">
-     <item><widget class="QPushButton" name="calculateButton"><property name="styleSheet"><string notr="true">background: #2563eb; color: white; border: none; border-radius: 6px; font-weight: 600; padding: 8px 14px;</string></property><property name="text"><string>Рассчитать точно</string></property></widget></item>
-     <item><widget class="QPushButton" name="nearLineButton"><property name="text"><string>Пример: почти на прямой</string></property></widget></item>
-     <item><widget class="QPushButton" name="largeNumbersButton"><property name="text"><string>Пример: огромные числа</string></property></widget></item>
-     <item><widget class="QPushButton" name="invalidInputButton"><property name="text"><string>Пример: ошибка ввода</string></property></widget></item>
-     <item><spacer name="controlsSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
-     <item><widget class="QCheckBox" name="onlineCheckBox"><property name="text"><string>Пересчитывать при вводе</string></property><property name="checked"><bool>true</bool></property></widget></item>
+     <property name="spacing"><number>10</number></property>
+     <item><widget class="QPushButton" name="calculateButton"><property name="toolTip"><string>Вычислить точный знак поворота</string></property><property name="text"><string>Рассчитать точно</string></property></widget></item>
+     <item><spacer name="controlsSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>10</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QCheckBox" name="onlineCheckBox"><property name="toolTip"><string>Обновлять результат при изменении координат</string></property><property name="text"><string>Пересчитывать при вводе</string></property><property name="checked"><bool>true</bool></property></widget></item>
     </layout>
    </item>
-   <item>
-    <widget class="QLabel" name="resultLabel">
-     <property name="minimumSize"><size><width>0</width><height>70</height></size></property>
-     <property name="styleSheet"><string notr="true">background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 10px; font-size: 15px;</string></property>
-     <property name="text"><string>Результат: —</string></property>
-     <property name="wordWrap"><bool>true</bool></property>
-    </widget>
-   </item>
-   <item><spacer name="bottomSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+   <item><widget class="QLabel" name="resultHeading"><property name="text"><string>РЕЗУЛЬТАТ СРАВНЕНИЯ</string></property></widget></item>
+   <item><widget class="QLabel" name="resultLabel"><property name="minimumSize"><size><width>0</width><height>70</height></size></property><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Результат: —</string></property></widget></item>
+   <item><spacer name="bottomSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
   </layout>
  </widget>
  <resources/>

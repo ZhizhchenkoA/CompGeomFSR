@@ -2,150 +2,125 @@
 <ui version="4.0">
  <class>GeometryPage</class>
  <widget class="QWidget" name="GeometryPage">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>900</width>
-    <height>600</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Геометрия</string>
-  </property>
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1100</width><height>640</height></rect></property>
+  <property name="windowTitle"><string>Геометрия</string></property>
+  <property name="styleSheet"><string notr="true">
+QWidget#GeometryPage { background: white; }
+QScrollArea#controlPanel { background: #fff7fb; border: 1px solid #ead3ec; border-radius: 12px; }
+QWidget#controlPanelContents { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #fff2f4, stop:0.25 #fff9eb, stop:0.5 #f4fff3, stop:0.75 #f0f9ff, stop:1 #f8f0ff); }
+QLabel#sectionLabel { color: #c43b80; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+QLabel#pageTitleLabel { color: #6635a3; font-size: 25px; font-weight: 800; }
+QLabel#taskInfoLabel { color: #514466; font-size: 13px; }
+QLabel#hintLabel { color: #6c5680; font-size: 12px; }
+QLabel#resultHeading { color: #32967b; font-size: 11px; font-weight: 800; }
+QLabel#resultLabel { background: #fffefe; color: #43325f; border: 1px solid #e6cbe9; border-left: 5px solid #d84a9f; border-radius: 8px; padding: 10px; font-size: 14px; font-weight: 600; }
+QGroupBox { background: white; border: 1px solid #e3cce9; border-radius: 10px; margin-top: 12px; padding: 14px 9px 9px 9px; color: #63387f; font-weight: 700; }
+QGroupBox#taskGroupBox { background: #fffaf1; border-color: #f6cf84; color: #8d5a25; }
+QGroupBox#settingsGroupBox { background: #f4fff9; border-color: #a4dec3; color: #287c64; }
+QGroupBox#clearGroupBox { background: #fffafd; border-color: #edc6df; color: #934074; }
+QGroupBox::title { subcontrol-origin: margin; left: 13px; padding: 0 5px; }
+QComboBox { background: white; border: 1px solid #d0b6df; border-radius: 7px; color: #4c326b; padding: 7px 10px; min-height: 20px; selection-background-color: #ecd6fb; }
+QComboBox:hover, QComboBox:focus { border-color: #a35ddb; }
+QComboBox::drop-down { border: 0; width: 23px; }
+QCheckBox { color: #365b5e; spacing: 7px; }
+QCheckBox::indicator { width: 16px; height: 16px; }
+QSlider::groove:horizontal { height: 6px; background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #fb7185, stop:0.3 #fbbf24, stop:0.6 #53c99b, stop:1 #9b71e6); border-radius: 3px; }
+QSlider::handle:horizontal { background: #7336bd; border: 2px solid white; width: 16px; margin: -7px 0; border-radius: 9px; }
+QPushButton { min-height: 23px; border-radius: 8px; padding: 7px 11px; font-weight: 700; }
+QPushButton#calculateButton { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #df4794, stop:1 #8c4ed8); color: white; border: 1px solid #a043ba; }
+QPushButton#calculateButton:hover { background: #aa3fa9; }
+QPushButton#clearButton { background: #e3f7ff; color: #176f9d; border: 1px solid #96d4eb; }
+QPushButton#clearButton:hover { background: #c7edfa; }
+QPushButton#expelButton { background: #ffe1e7; color: #9c3150; border: 1px solid #f4adbf; }
+QPushButton#expelButton:hover { background: #ffcbd6; }
+QPushButton#chillButton { background: #fff0c9; color: #8a5a17; border: 1px solid #efcc7b; }
+QPushButton#chillButton:hover { background: #ffe3a1; }
+QPushButton#flushButton { background: #e0f8e9; color: #237b4d; border: 1px solid #a9deb8; }
+QPushButton#flushButton:hover { background: #c7efda; }
+QPushButton#cleanButton { background: #e0f2ff; color: #24699a; border: 1px solid #acd4f0; }
+QPushButton#cleanButton:hover { background: #c9e8ff; }
+QPushButton#sweepButton { background: #f0e2ff; color: #7440a7; border: 1px solid #d5b1f1; }
+QPushButton#sweepButton:hover { background: #e3ccfb; }
+QStackedWidget#contentStack { background: white; border: 2px solid #c8b3ed; border-radius: 10px; }
+  </string></property>
   <layout class="QHBoxLayout" name="pageLayout">
-   <property name="spacing">
-    <number>16</number>
-   </property>
+   <property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property>
    <item>
     <widget class="QSplitter" name="mainSplitter">
-     <property name="orientation">
-      <enum>Qt::Horizontal</enum>
-     </property>
-     <widget class="QWidget" name="controlPanel" native="true">
-      <layout class="QVBoxLayout" name="controlLayout">
-       <property name="spacing">
-        <number>14</number>
-       </property>
-       <item>
-        <widget class="QLabel" name="pageTitleLabel">
-         <property name="styleSheet">
-          <string notr="true">color: #0f172a; font-size: 28px; font-weight: 700;</string>
-         </property>
-         <property name="text"><string>Предикат поворота</string></property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="taskInfoLabel">
-         <property name="text">
-          <string>Выберите задачу.</string>
-         </property>
-         <property name="styleSheet"><string notr="true">color: #243047; font-size: 16px; line-height: 1.35;</string></property>
-         <property name="wordWrap"><bool>true</bool></property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="onlineCheckBox">
-         <property name="styleSheet"><string notr="true">font-size: 15px; color: #243047;</string></property>
-         <property name="text"><string>Онлайн-пересчёт при перетаскивании</string></property>
-         <property name="checked"><bool>true</bool></property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="calculateButton">
-         <property name="styleSheet"><string notr="true">background: #2563eb; border: none; border-radius: 7px; color: white; font-size: 15px; font-weight: 600; padding: 8px 14px;</string></property>
-         <property name="text"><string>Рассчитать</string></property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="circumcirclesCheckBox">
-         <property name="styleSheet"><string notr="true">font-size: 15px; color: #243047;</string></property>
-         <property name="text"><string>Описанные окружности</string></property>
-         <property name="checked"><bool>true</bool></property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QComboBox" name="polygonComboBox">
-         <item>
-          <property name="text"><string>Многоугольник A</string></property>
-         </item>
-         <item>
-          <property name="text"><string>Многоугольник B</string></property>
-         </item>
-        </widget>
-       </item>
-       <item>
-        <widget class="QSlider" name="bezierSlider">
-         <property name="minimum"><number>0</number></property><property name="maximum"><number>100</number></property><property name="value"><number>40</number></property>
-         <property name="orientation"><enum>Qt::Horizontal</enum></property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="hintLabel">
-         <property name="wordWrap"><bool>true</bool></property>
-         <property name="text"></property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="resultLabel">
-         <property name="minimumSize"><size><width>0</width><height>44</height></size></property>
-         <property name="styleSheet"><string notr="true">background: white; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; font-size: 16px; font-weight: 600; padding: 8px;</string></property>
-         <property name="text">
-          <string>Результат: —</string>
-         </property>
-         <property name="wordWrap"><bool>true</bool></property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="clearButton">
-         <property name="styleSheet"><string notr="true">background: #e2e8f0; border: none; border-radius: 7px; color: #1e293b; font-size: 15px; font-weight: 600; padding: 8px 14px;</string></property>
-         <property name="text">
-          <string>Очистить</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="otherTaskLabel">
-         <property name="styleSheet"><string notr="true">color: #64748b; font-size: 12px;</string></property>
-         <property name="text"><string>Перейти к другой задаче</string></property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QComboBox" name="taskComboBox">
-         <item><property name="text"><string>1. Предикат поворота</string></property></item>
-         <item><property name="text"><string>2. Пересечение двух отрезков</string></property></item>
-         <item><property name="text"><string>3. Предикат с длинной арифметикой</string></property></item>
-         <item><property name="text"><string>4. Автотесты (CTest)</string></property></item>
-         <item><property name="text"><string>5. Выпуклая оболочка</string></property></item>
-         <item><property name="text"><string>6. Триангуляция Делоне</string></property></item>
-         <item><property name="text"><string>7. Пересечение выпуклых (A ∩ B)</string></property></item>
-         <item><property name="text"><string>8. Объединение выпуклых (A ∪ B)</string></property></item>
-         <item><property name="text"><string>9. Разность выпуклых (A \ B)</string></property></item>
-         <item><property name="text"><string>10. Зарезервировано</string></property></item>
-         <item><property name="text"><string>11. Зарезервировано</string></property></item>
-         <item><property name="text"><string>12. Зарезервировано</string></property></item>
-         <item><property name="text"><string>13. Кривые Безье</string></property></item>
-        </widget>
-       </item>
-       <item>
-        <spacer name="controlSpacer">
-         <property name="orientation">
-          <enum>Qt::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>40</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="handleWidth"><number>9</number></property>
+     <widget class="QScrollArea" name="controlPanel">
+      <property name="widgetResizable"><bool>true</bool></property>
+      <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+      <widget class="QWidget" name="controlPanelContents">
+       <layout class="QVBoxLayout" name="controlLayout">
+        <property name="leftMargin"><number>16</number></property><property name="topMargin"><number>18</number></property>
+        <property name="rightMargin"><number>16</number></property><property name="bottomMargin"><number>16</number></property>
+        <property name="spacing"><number>11</number></property>
+        <item><widget class="QLabel" name="sectionLabel"><property name="text"><string>ГЕОМЕТРИЧЕСКАЯ ЛАБОРАТОРИЯ</string></property></widget></item>
+        <item><widget class="QLabel" name="pageTitleLabel"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Предикат поворота</string></property></widget></item>
+        <item>
+         <widget class="QGroupBox" name="taskGroupBox"><property name="title"><string>Выбор задачи</string></property>
+          <layout class="QVBoxLayout" name="taskGroupLayout"><item>
+           <widget class="QComboBox" name="taskComboBox">
+            <property name="toolTip"><string>Выберите алгоритм для интерактивного построения</string></property>
+            <item><property name="text"><string>1. Предикат поворота</string></property></item>
+            <item><property name="text"><string>2. Пересечение двух отрезков</string></property></item>
+            <item><property name="text"><string>3. Предикат с длинной арифметикой</string></property></item>
+            <item><property name="text"><string>4. Автотесты (CTest)</string></property></item>
+            <item><property name="text"><string>5. Выпуклая оболочка</string></property></item>
+            <item><property name="text"><string>6. Триангуляция Делоне</string></property></item>
+            <item><property name="text"><string>7. Пересечение выпуклых (A ∩ B)</string></property></item>
+            <item><property name="text"><string>8. Объединение выпуклых (A ∪ B)</string></property></item>
+            <item><property name="text"><string>9. Разность выпуклых (A \ B)</string></property></item>
+            <item><property name="text"><string>13. Кривые Безье</string></property></item>
+           </widget>
+          </item></layout>
+         </widget>
+        </item>
+        <item><widget class="QLabel" name="taskInfoLabel"><property name="wordWrap"><bool>true</bool></property><property name="text"><string/></property></widget></item>
+        <item>
+         <widget class="QGroupBox" name="settingsGroupBox"><property name="title"><string>Параметры построения</string></property>
+          <layout class="QVBoxLayout" name="settingsLayout">
+           <property name="spacing"><number>11</number></property>
+           <item><widget class="QCheckBox" name="onlineCheckBox"><property name="toolTip"><string>Обновлять результат при перемещении точек</string></property><property name="text"><string>Пересчитывать при перемещении</string></property><property name="checked"><bool>true</bool></property></widget></item>
+           <item><widget class="QCheckBox" name="circumcirclesCheckBox"><property name="toolTip"><string>Показать окружности треугольников Делоне</string></property><property name="text"><string>Показывать описанные окружности</string></property><property name="checked"><bool>true</bool></property></widget></item>
+           <item><widget class="QComboBox" name="polygonComboBox"><property name="toolTip"><string>Выберите многоугольник, в который будут добавляться точки</string></property><item><property name="text"><string>Многоугольник A</string></property></item><item><property name="text"><string>Многоугольник B</string></property></item></widget></item>
+           <item><widget class="QSlider" name="bezierSlider"><property name="toolTip"><string>Параметр t для точки на кривой Безье</string></property><property name="minimum"><number>0</number></property><property name="maximum"><number>100</number></property><property name="value"><number>40</number></property><property name="orientation"><enum>Qt::Horizontal</enum></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="actionLayout">
+          <property name="spacing"><number>8</number></property>
+          <item><widget class="QPushButton" name="calculateButton"><property name="toolTip"><string>Выполнить расчёт для выбранной задачи</string></property><property name="text"><string>Рассчитать</string></property></widget></item>
+          <item><widget class="QPushButton" name="clearButton"><property name="toolTip"><string>Удалить все точки текущей сцены</string></property><property name="text"><string>Очистить</string></property></widget></item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="clearGroupBox">
+          <property name="title"><string>Очистка экрана</string></property>
+          <layout class="QGridLayout" name="clearButtonsLayout">
+           <property name="horizontalSpacing"><number>7</number></property>
+           <property name="verticalSpacing"><number>7</number></property>
+           <item row="0" column="0"><widget class="QPushButton" name="expelButton"><property name="toolTip"><string>Очистить текущую сцену</string></property><property name="text"><string>отчислить</string></property></widget></item>
+           <item row="0" column="1"><widget class="QPushButton" name="chillButton"><property name="toolTip"><string>Очистить текущую сцену</string></property><property name="text"><string>расчиллить</string></property></widget></item>
+           <item row="1" column="0"><widget class="QPushButton" name="flushButton"><property name="toolTip"><string>Очистить текущую сцену</string></property><property name="text"><string>прочистить</string></property></widget></item>
+           <item row="1" column="1"><widget class="QPushButton" name="cleanButton"><property name="toolTip"><string>Очистить текущую сцену</string></property><property name="text"><string>почистить</string></property></widget></item>
+           <item row="2" column="0" colspan="2"><widget class="QPushButton" name="sweepButton"><property name="toolTip"><string>Очистить текущую сцену</string></property><property name="text"><string>зачистить</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item><widget class="QLabel" name="resultHeading"><property name="text"><string>РЕЗУЛЬТАТ</string></property></widget></item>
+        <item><widget class="QLabel" name="resultLabel"><property name="minimumSize"><size><width>0</width><height>48</height></size></property><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Результат: —</string></property></widget></item>
+        <item><widget class="QLabel" name="hintLabel"><property name="wordWrap"><bool>true</bool></property><property name="text"><string/></property></widget></item>
+        <item><spacer name="controlSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>25</height></size></property></spacer></item>
+       </layout>
+      </widget>
      </widget>
      <widget class="QStackedWidget" name="contentStack">
-      <property name="currentIndex">
-       <number>0</number>
-      </property>
+      <property name="currentIndex"><number>0</number></property>
       <widget class="GeometryCanvas" name="canvas" native="true"/>
       <widget class="LongArithmeticPage" name="longArithmeticPage" native="true"/>
      </widget>
@@ -154,16 +129,8 @@
   </layout>
  </widget>
  <customwidgets>
-  <customwidget>
-   <class>GeometryCanvas</class>
-   <extends>QWidget</extends>
-   <header>geometrycanvas.h</header>
-  </customwidget>
-  <customwidget>
-   <class>LongArithmeticPage</class>
-   <extends>QWidget</extends>
-   <header>longarithmeticpage.h</header>
-  </customwidget>
+  <customwidget><class>GeometryCanvas</class><extends>QWidget</extends><header>geometrycanvas.h</header></customwidget>
+  <customwidget><class>LongArithmeticPage</class><extends>QWidget</extends><header>longarithmeticpage.h</header></customwidget>
  </customwidgets>
  <resources/>
  <connections/>

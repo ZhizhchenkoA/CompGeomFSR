@@ -2,133 +2,94 @@
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>1100</width>
-    <height>700</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Geometry Workbench — компьютерная геометрия</string>
-  </property>
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1280</width><height>800</height></rect></property>
+  <property name="minimumSize"><size><width>960</width><height>620</height></size></property>
+  <property name="windowTitle"><string>Geometry Workbench — компьютерная геометрия</string></property>
+  <property name="styleSheet"><string notr="true">
+QMainWindow { background: #fff8fc; color: #2e2847; font-family: "DejaVu Sans", "Arial"; font-size: 13px; }
+QWidget#centralwidget { background: #fff8fc; }
+QFrame#brandFrame { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #fb7185, stop:0.2 #ffbd69, stop:0.4 #ffe07a, stop:0.6 #8be0aa, stop:0.8 #78c8f2, stop:1 #c29afb); border-radius: 16px; }
+QLabel#brandMark { color: #50266f; background: rgba(255,255,255,170); border-radius: 18px; font-size: 22px; font-weight: 800; qproperty-alignment: AlignCenter; }
+QLabel#brandTitle { color: #30214f; font-size: 23px; font-weight: 800; }
+QLabel#brandSubtitle { color: #4b3b64; font-size: 12px; }
+QLabel#brandBadge { color: #4d2671; background: rgba(255,255,255,185); border-radius: 13px; padding: 6px 12px; font-weight: 700; }
+QTabWidget::pane { border: 0; background: transparent; }
+QTabBar::tab { background: #f0e5fb; color: #5b4081; padding: 10px 20px; margin-right: 5px; border-top-left-radius: 9px; border-top-right-radius: 9px; font-weight: 600; }
+QTabBar::tab:selected { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ffe2af, stop:0.5 #c8f1d5, stop:1 #ded0ff); color: #38215f; }
+QTabBar::tab:hover:!selected { background: #e5d3fb; }
+QMenuBar { background: #fffaf4; color: #43315e; padding: 4px; }
+QMenuBar::item { padding: 5px 12px; border-radius: 5px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #f8d7f0; color: #642b83; }
+QMenu { background: white; border: 1px solid #e8cbee; padding: 5px; }
+QMenu::item { padding: 6px 24px; }
+QToolBar { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #fff0ef, stop:0.5 #f0fff2, stop:1 #f2eaff); border: 0; border-bottom: 1px solid #e7d2ef; spacing: 5px; padding: 4px 10px; }
+QToolButton { color: #7434a1; font-weight: 700; padding: 6px 10px; border-radius: 7px; }
+QToolButton:hover { background: #f2d9fb; }
+QStatusBar { background: #f9efff; color: #605077; border-top: 1px solid #e8d1ef; }
+QStatusBar QLabel { color: #6a35a2; font-weight: 700; padding: 2px 8px; }
+QDockWidget { color: #62377c; font-weight: 700; }
+QDockWidget::title { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ffe5be, stop:0.5 #def6e2, stop:1 #e4d8ff); text-align: left; padding: 6px 10px; }
+QPlainTextEdit#logEdit { background: #fffdfd; color: #433958; border: 1px solid #e8d4ed; font-family: "DejaVu Sans Mono", monospace; font-size: 11px; selection-background-color: #d9b8f5; }
+  </string></property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="centralLayout">
+    <property name="leftMargin"><number>18</number></property><property name="topMargin"><number>16</number></property>
+    <property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>12</number></property>
+    <property name="spacing"><number>12</number></property>
+    <item>
+     <widget class="QFrame" name="brandFrame">
+      <property name="minimumSize"><size><width>0</width><height>80</height></size></property>
+      <layout class="QHBoxLayout" name="brandLayout">
+       <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>12</number></property>
+       <property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>12</number></property>
+       <property name="spacing"><number>13</number></property>
+       <item><widget class="QLabel" name="brandMark"><property name="minimumSize"><size><width>44</width><height>44</height></size></property><property name="maximumSize"><size><width>44</width><height>44</height></size></property><property name="text"><string>◇</string></property></widget></item>
+       <item><layout class="QVBoxLayout" name="brandTextLayout"><property name="spacing"><number>1</number></property>
+        <item><widget class="QLabel" name="brandTitle"><property name="text"><string>Geometry Workbench</string></property></widget></item>
+        <item><widget class="QLabel" name="brandSubtitle"><property name="text"><string>Интерактивная лаборатория компьютерной геометрии</string></property></widget></item>
+       </layout></item>
+       <item><spacer name="brandSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+       <item><widget class="QLabel" name="brandBadge"><property name="text"><string>Qt Widgets · C++</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
     <item>
      <widget class="QTabWidget" name="tabWidget">
-      <widget class="GeometryPage" name="geometryPage">
-       <attribute name="title">
-        <string>Задачи 1–13</string>
-       </attribute>
+      <property name="documentMode"><bool>true</bool></property><property name="currentIndex"><number>0</number></property>
+      <widget class="GeometryPage" name="geometryPage"><attribute name="title"><string>Рабочая область</string></attribute></widget>
+      <widget class="QWidget" name="helpTab"><attribute name="title"><string>Как пользоваться</string></attribute>
+       <layout class="QVBoxLayout" name="helpLayout">
+        <property name="leftMargin"><number>24</number></property><property name="topMargin"><number>24</number></property><property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>24</number></property>
+        <item><widget class="QLabel" name="helpTitle"><property name="styleSheet"><string notr="true">color: #702a9f; font-size: 22px; font-weight: 700;</string></property><property name="text"><string>Работа с геометрией</string></property></widget></item>
+        <item><widget class="QLabel" name="helpText"><property name="styleSheet"><string notr="true">background: #fffdfd; border: 1px solid #e8cbee; border-left: 5px solid #f59e62; border-radius: 12px; color: #413954; padding: 18px; font-size: 14px;</string></property><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Выберите тему в панели слева. Кликайте по холсту, чтобы добавить точки, и перетаскивайте их, чтобы изменить построение. Для задач с длинной арифметикой введите координаты в текстовые поля. Результат и сообщения появятся в панели и журнале.</string></property></widget></item>
+        <item><widget class="QLabel" name="shortcutsTitle"><property name="styleSheet"><string notr="true">color: #248b73; font-size: 17px; font-weight: 700;</string></property><property name="text"><string>Быстрые действия</string></property></widget></item>
+        <item><widget class="QLabel" name="shortcutsText"><property name="styleSheet"><string notr="true">color: #5f4b76; font-size: 14px;</string></property><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Ctrl+K — очистить построение     •     Ctrl+J — показать журнал     •     Ctrl+Q — закрыть приложение     •     F1 — о программе</string></property></widget></item>
+        <item><spacer name="helpSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       </layout>
       </widget>
      </widget>
     </item>
    </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1100</width>
-     <height>22</height>
-    </rect>
-   </property>
-   <widget class="QMenu" name="menuFile">
-    <property name="title">
-     <string>&amp;Файл</string>
-    </property>
-    <addaction name="actionClear"/>
-    <addaction name="separator"/>
-    <addaction name="actionExit"/>
-   </widget>
-   <widget class="QMenu" name="menuHelp">
-    <property name="title">
-     <string>С&amp;правка</string>
-    </property>
-    <addaction name="actionAbout"/>
-    <addaction name="actionAboutQt"/>
-   </widget>
-   <addaction name="menuFile"/>
-   <addaction name="menuHelp"/>
+   <widget class="QMenu" name="menuFile"><property name="title"><string>&amp;Файл</string></property><addaction name="actionClear"/><addaction name="separator"/><addaction name="actionExit"/></widget>
+   <widget class="QMenu" name="menuView"><property name="title"><string>&amp;Вид</string></property><addaction name="actionShowLog"/></widget>
+   <widget class="QMenu" name="menuHelp"><property name="title"><string>С&amp;правка</string></property><addaction name="actionAbout"/><addaction name="actionAboutQt"/></widget>
+   <addaction name="menuFile"/><addaction name="menuView"/><addaction name="menuHelp"/>
   </widget>
-  <widget class="QStatusBar" name="statusbar">
-   <widget class="QLabel" name="coordinatesLabel">
-    <property name="minimumSize">
-     <size>
-      <width>180</width>
-      <height>0</height>
-     </size>
-    </property>
-    <property name="text">
-     <string>x: —, y: —</string>
-    </property>
-   </widget>
-  </widget>
-  <widget class="QToolBar" name="mainToolBar">
-   <property name="windowTitle">
-    <string>Основная панель</string>
-   </property>
-   <attribute name="toolBarArea">
-    <enum>TopToolBarArea</enum>
-   </attribute>
-   <attribute name="toolBarBreak">
-    <bool>false</bool>
-   </attribute>
-   <addaction name="actionClear"/>
-  </widget>
-  <widget class="QDockWidget" name="logDock">
-   <property name="windowTitle">
-    <string>Журнал</string>
-   </property>
-   <attribute name="dockWidgetArea">
-    <number>8</number>
-   </attribute>
-   <widget class="QWidget" name="dockWidgetContents">
-    <layout class="QVBoxLayout" name="dockLayout">
-     <item>
-      <widget class="QPlainTextEdit" name="logEdit">
-       <property name="readOnly">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </widget>
-  </widget>
-  <action name="actionClear">
-   <property name="text">
-    <string>Отчислить</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+K</string>
-   </property>
-  </action>
-  <action name="actionExit">
-   <property name="text">
-    <string>Выход</string>
-   </property>
-  </action>
-  <action name="actionAbout">
-   <property name="text">
-    <string>О программе</string>
-   </property>
-  </action>
-  <action name="actionAboutQt">
-   <property name="text">
-    <string>О Qt</string>
-   </property>
-  </action>
+  <widget class="QStatusBar" name="statusbar"><widget class="QLabel" name="coordinatesLabel"><property name="minimumSize"><size><width>160</width><height>0</height></size></property><property name="text"><string>x: —, y: —</string></property></widget></widget>
+  <widget class="QToolBar" name="mainToolBar"><property name="windowTitle"><string>Быстрые действия</string></property><property name="toolButtonStyle"><enum>Qt::ToolButtonTextOnly</enum></property><attribute name="toolBarArea"><enum>TopToolBarArea</enum></attribute><attribute name="toolBarBreak"><bool>false</bool></attribute><addaction name="actionClear"/><addaction name="actionAbout"/></widget>
+  <widget class="QDockWidget" name="logDock"><property name="windowTitle"><string>Журнал действий</string></property><property name="features"><set>QDockWidget::DockWidgetClosable|QDockWidget::DockWidgetMovable|QDockWidget::DockWidgetFloatable</set></property><attribute name="dockWidgetArea"><number>8</number></attribute><widget class="QWidget" name="dockWidgetContents"><layout class="QVBoxLayout" name="dockLayout"><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property><item><widget class="QPlainTextEdit" name="logEdit"><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>Здесь появятся сообщения о действиях и результатах.</string></property></widget></item></layout></widget></widget>
+  <action name="actionClear"><property name="text"><string>Очистить сцену</string></property><property name="toolTip"><string>Удалить точки и построение</string></property><property name="statusTip"><string>Очистить текущую сцену</string></property><property name="shortcut"><string>Ctrl+K</string></property></action>
+  <action name="actionExit"><property name="text"><string>Выход</string></property><property name="shortcut"><string>Ctrl+Q</string></property></action>
+  <action name="actionShowLog"><property name="checkable"><bool>true</bool></property><property name="checked"><bool>true</bool></property><property name="text"><string>Показать журнал</string></property><property name="shortcut"><string>Ctrl+J</string></property></action>
+  <action name="actionAbout"><property name="text"><string>О программе</string></property><property name="shortcut"><string>F1</string></property></action>
+  <action name="actionAboutQt"><property name="text"><string>О Qt</string></property></action>
  </widget>
- <customwidgets>
-  <customwidget>
-   <class>GeometryPage</class>
-   <extends>QWidget</extends>
-   <header>geometrypage.h</header>
-   <container>1</container>
-  </customwidget>
- </customwidgets>
+ <customwidgets><customwidget><class>GeometryPage</class><extends>QWidget</extends><header>geometrypage.h</header><container>1</container></customwidget></customwidgets>
  <resources/>
- <connections/>
+ <connections>
+  <connection><sender>actionShowLog</sender><signal>toggled(bool)</signal><receiver>logDock</receiver><slot>setVisible(bool)</slot></connection>
+  <connection><sender>logDock</sender><signal>visibilityChanged(bool)</signal><receiver>actionShowLog</receiver><slot>setChecked(bool)</slot></connection>
+ </connections>
 </ui>
